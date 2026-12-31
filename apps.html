@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Development &amp; Store Launch — From the Makers of Manga Drift</title>
+  <meta name="description" content="We design, build and publish Android and iOS apps for your business, from the first sketch to a live listing on Google Play and the App Store. Pick a ready-made template or start from scratch.">
+  <meta property="og:title" content="App Development &amp; Store Launch">
+  <meta property="og:description" content="Your business, on your customers' home screens. Custom Android and iOS apps, built and published for you.">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script>
+    /* Set theme before paint to avoid a flash */
+    (function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}
+    d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})();
+  </script>
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M5 12.500a10 10 0 0 1 5-2.700M14.500 10a10 10 0 0 1 4.500 2.500M8.500 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 4.500-2.800M11 5a15 15 0 0 1 11 4M12 20h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l1.700-3.200A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3.500C20.500 7 16.700 3 12 3z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l2.500 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1.500-2 .5-6 2-9.500z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga Drift</span></a>
+    <ul>
+      <li><a href="index.html">Game</a></li>
+      <li><a href="#why">Why an App</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="apps.html" class="active" aria-current="page">App Studio</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="icon-btn" id="theme" aria-label="Switch between light and dark theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="#contact">Start your app</a>
+      <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i></i> App development for Android &amp; iOS</span>
+    <h1>Your app. <span class="grad">In their pocket.</span></h1>
+    <p class="lead">A website gets visited and then forgotten in a browser tab. An app sits on your customer's home screen,
+        one tap away, every day. We design it, build it and publish it on Google Play and the App Store for you.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">Start your app <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#templates">See templates</a>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="mini-phone left t2">
+        <div class="ui">
+          <div class="ui-top"><b>Dine</b><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span></div>
+          <div class="ui-card"><em>Today's special</em></div>
+          <div class="ui-list"><i></i><i></i><i></i><i></i></div>
+          <div class="ui-btn">Order now</div>
+        </div>
+      </div>
+      <div class="mini-phone front t1">
+        <div class="ui">
+          <div class="ui-hello">Hi, Aisha 👋</div>
+          <div class="ui-search">Find a service…</div>
+          <div class="ui-card"><em>Your next visit: 11:30</em></div>
+          <div class="ui-grid"><i></i><i class="r"></i><i></i><i></i></div>
+          <div class="ui-btn">Book now</div>
+          <div class="ui-tabs"><i></i><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="mini-phone right t4">
+        <div class="ui">
+          <div class="ui-top"><b>Fit</b><span><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg> 12</span></div>
+          <div class="ui-ring"><b>72%</b></div>
+          <div class="ui-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="r" style="height:90%"></i><i style="height:60%"></i></div>
+          <div class="ui-list"><i></i><i></i></div>
+          <div class="ui-btn">Start workout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li style="--d:#ff4d5a">Design</li><li style="--d:#b45cf5">Build</li><li style="--d:#f5a524">Test</li>
+      <li style="--d:#17c964">Google Play</li><li style="--d:#00b7fa">App Store</li><li style="--d:#ff4ecd">Updates</li>
+    </ul>
+  </div>
+</div>
+
+<!-- WHY AN APP -->
+<section id="why">
+  <div class="wrap">
+    <h2 class="section-title reveal">Why an app <span class="grad">beats a website</span></h2>
+    <p class="section-sub reveal">A website waits for people to come back. An app is already there when they need you.</p>
+
+    <div class="vs reveal">
+      <div class="vs-col">
+        <h3>Website</h3>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Lost among dozens of browser tabs and bookmarks</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Customers have to remember your address or search for you again</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Needs a connection to load every page</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Email is the only way to reach people, and it lands in spam</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Logins typed into a browser that fake pages can copy</span></li>
+        </ul>
+      </div>
+      <div class="vs-badge">vs</div>
+      <div class="vs-col win">
+        <h3>Mobile app</h3>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Your icon stays on the home screen until the user removes it</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Opens in one tap, already signed in</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Key screens and saved data work offline</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Push notifications land straight on the lock screen</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Fingerprint and face login, with data kept in the phone's secure storage</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panels">
+      <article class="panel reveal">
+        <div class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></div>
+        <h3>Always there</h3>
+        <p>Once installed, your app lives on the phone. No domain renewals to forget and no search ranking to fight for. Your brand is seen every time they unlock their phone.</p>
+      </article>
+      <article class="panel reveal">
+        <div class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>Safer by design</h3>
+        <p>Each app runs in its own sandbox on the phone. Store-reviewed downloads, encrypted local storage and biometric sign-in keep accounts much harder to phish than a login page in a browser.</p>
+      </article>
+      <article class="panel reveal">
+        <div class="ico c4"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3>Fast &amp; offline</h3>
+        <p>Screens are built into the app, not downloaded each visit, so it opens instantly and keeps working on a weak signal or with no signal at all.</p>
+      </article>
+      <article class="panel wide reveal">
+        <div class="ico c5"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></div>
+        <h3>Talk to customers directly</h3>
+        <p>Order updates, appointment reminders, new offers: push notifications appear on the lock screen, not buried in an inbox.
+          It is the most direct line to your customers you can own.</p>
+      </article>
+      <article class="panel wide reveal">
+        <div class="ico c2"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <h3>Uses the whole phone</h3>
+        <p>Camera, GPS, contacts, payments, scanner, haptics. Apps can do things a web page can't, or can only do badly.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates" class="alt">
+  <div class="wrap">
+    <h2 class="section-title reveal">Start from a <span class="grad">template</span></h2>
+    <p class="section-sub reveal">Each template is a working app we re-brand with your colours, logo and content, then extend with whatever your business needs.
+      It's the fastest, most affordable way to launch.</p>
+
+    <div class="templates">
+      <!-- 1 Shop -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t1" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Shop</b><span><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg> 2</span></div>
+            <div class="ui-search">Search products…</div>
+            <div class="ui-grid prod"><i><s></s></i><i class="r"><s></s></i><i><s></s></i><i><s></s></i></div>
+            <div class="ui-btn">Checkout · $48</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">E-commerce</span>
+          <h3>Storefront</h3>
+          <p>Catalogue, cart, secure checkout, order tracking and wish lists.</p>
+          <ul class="chips"><li>Payments</li><li>Coupons</li><li>Order alerts</li></ul>
+        </div>
+      </article>
+
+      <!-- 2 Food -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t2" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Dine</b><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span></div>
+            <div class="ui-card"><em>Today's special</em></div>
+            <div class="ui-list"><i></i><i></i><i></i></div>
+            <div class="ui-btn">Order · 25 min</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Restaurants &amp; cafés</span>
+          <h3>Food ordering</h3>
+          <p>Menu with photos, pickup or delivery, table booking and live order status.</p>
+          <ul class="chips"><li>Live tracking</li><li>Loyalty points</li><li>Reorder</li></ul>
+        </div>
+      </article>
+
+      <!-- 3 Booking -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t3" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Book</b><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span></div>
+            <div class="ui-cal"><i></i><i></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ui-slots"><i>10:00</i><i class="on">11:30</i><i>14:00</i></div>
+            <div class="ui-btn">Confirm</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Salons, clinics, studios</span>
+          <h3>Appointments</h3>
+          <p>Pick a service, staff member and time slot. Deposits and automatic reminders.</p>
+          <ul class="chips"><li>Calendar sync</li><li>Reminders</li><li>Deposits</li></ul>
+        </div>
+      </article>
+
+      <!-- 4 Fitness -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t4" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Fit</b><span><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg> 12</span></div>
+            <div class="ui-ring"><b>72%</b></div>
+            <div class="ui-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="r" style="height:90%"></i><i style="height:60%"></i></div>
+            <div class="ui-btn">Start workout</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Gyms &amp; coaches</span>
+          <h3>Fitness</h3>
+          <p>Workout plans, progress charts, class booking and memberships.</p>
+          <ul class="chips"><li>Subscriptions</li><li>Health data</li><li>Streaks</li></ul>
+        </div>
+      </article>
+
+      <!-- 5 Learning -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t5" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Learn</b><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span></div>
+            <div class="ui-card"><em class="play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></em></div>
+            <div class="ui-progress"><i style="width:65%"></i></div>
+            <div class="ui-list"><i></i><i></i></div>
+            <div class="ui-btn">Next lesson</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Schools &amp; courses</span>
+          <h3>E-learning</h3>
+          <p>Video lessons, quizzes, certificates and downloads for offline study.</p>
+          <ul class="chips"><li>Offline video</li><li>Quizzes</li><li>Certificates</li></ul>
+        </div>
+      </article>
+
+      <!-- 6 Delivery -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t6" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Track</b><span><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span></div>
+            <div class="ui-map"><span class="pin a"></span><span class="pin b"></span></div>
+            <div class="ui-line"></div><div class="ui-line short"></div>
+            <div class="ui-btn">Arriving 4:20</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Logistics &amp; services</span>
+          <h3>Delivery</h3>
+          <p>Customer, driver and admin apps with live GPS, proof of delivery and ratings.</p>
+          <ul class="chips"><li>GPS</li><li>Photo proof</li><li>Driver app</li></ul>
+        </div>
+      </article>
+
+      <!-- 7 Real estate -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t7" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Homes</b><span><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span></div>
+            <div class="ui-card tall"></div>
+            <div class="ui-line"></div><div class="ui-line short"></div>
+            <div class="ui-row"><i></i><i></i></div>
+            <div class="ui-btn">Book a viewing</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Property &amp; rentals</span>
+          <h3>Listings</h3>
+          <p>Search with filters and a map, saved homes, viewing requests and chat with agents.</p>
+          <ul class="chips"><li>Map search</li><li>Saved alerts</li><li>Chat</li></ul>
+        </div>
+      </article>
+
+      <!-- 8 Community -->
+      <article class="tpl reveal">
+        <div class="tpl-phone t8" aria-hidden="true">
+          <div class="ui">
+            <div class="ui-top"><b>Club</b><span><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> 3</span></div>
+            <div class="ui-feed"><i><s></s></i><i><s class="r"></s></i><i><s></s></i></div>
+            <div class="ui-btn">New post</div>
+          </div>
+        </div>
+        <div class="tpl-body">
+          <span class="lv">Clubs, churches, groups</span>
+          <h3>Community</h3>
+          <p>Member feed, events and RSVPs, group chat and announcements by push.</p>
+          <ul class="chips"><li>Events</li><li>Chat</li><li>Members only</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <p class="tpl-note reveal">Don't see your business? Every app can also be built <b>from scratch</b> to your own design, including games.
+      <a href="index.html">Manga Drift</a> is one of ours.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <h2 class="section-title reveal">Everything your app <span class="grad">needs</span></h2>
+    <p class="section-sub reveal">Mix and match. Every feature is built, tested and maintained by us.</p>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>Secure sign-in</b>Email, phone OTP, Google and Apple sign-in, plus fingerprint and Face ID.</div></div>
+      <div class="feat reveal"><span class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Payments</b>Card, wallet and in-app purchases, subscriptions and refunds.</div></div>
+      <div class="feat reveal"><span class="ico c5"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>Push notifications</b>Targeted messages, reminders and order updates on the lock screen.</div></div>
+      <div class="feat reveal"><span class="ico c2"><svg class="i" aria-hidden="true"><use href="#i-offline"/></svg></span><div><b>Offline mode</b>Data is cached on the phone and syncs again when the connection returns.</div></div>
+      <div class="feat reveal"><span class="ico c4"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><div><b>Maps &amp; location</b>Store finders, live tracking, geofenced offers and directions.</div></div>
+      <div class="feat reveal"><span class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Chat &amp; support</b>In-app messaging, customer support and file or photo sharing.</div></div>
+      <div class="feat reveal"><span class="ico c2"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><div><b>Admin dashboard</b>Manage products, bookings, users and content from a web panel. No coding needed.</div></div>
+      <div class="feat reveal"><span class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><div><b>Analytics</b>See installs, active users, crashes and what people tap the most.</div></div>
+      <div class="feat reveal"><span class="ico c5"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span><div><b>Camera &amp; scanner</b>Photo upload, QR and barcode scanning, document capture.</div></div>
+      <div class="feat reveal"><span class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Multi-language</b>Translations, right-to-left layouts and local currency.</div></div>
+      <div class="feat reveal"><span class="ico c4"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg></span><div><b>Your brand</b>Custom icon, splash screen, colours, fonts and dark mode.</div></div>
+      <div class="feat reveal"><span class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Privacy ready</b>Privacy policy, data-safety forms and permission prompts done right for store approval.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="alt">
+  <div class="wrap">
+    <h2 class="section-title reveal">From idea to <span class="grad">App Store</span></h2>
+    <p class="section-sub reveal">We handle the whole journey, including the parts most people find painful: store accounts, review guidelines and release builds.</p>
+    <ol class="steps">
+      <li class="step reveal"><span class="n">1</span><h3>Plan</h3><p>We talk through your business, choose a template or a custom build, and agree on features, price and timeline.</p></li>
+      <li class="step reveal"><span class="n">2</span><h3>Design</h3><p>Clickable screen designs in your brand. You approve every screen before we write code.</p></li>
+      <li class="step reveal"><span class="n">3</span><h3>Build</h3><p>One codebase for Android and iOS. You get test builds on your own phone throughout.</p></li>
+      <li class="step reveal"><span class="n">4</span><h3>Test</h3><p>Checked on real devices and screen sizes for crashes, speed, security and accessibility.</p></li>
+      <li class="step reveal"><span class="n">5</span><h3>Publish</h3><p>Store listing, screenshots, descriptions, privacy forms and submission to Google Play and the App Store.</p></li>
+      <li class="step reveal"><span class="n">6</span><h3>Grow</h3><p>Bug fixes, OS updates and new features after launch, so your app keeps up with every new phone.</p></li>
+    </ol>
+    <div class="stores reveal">
+      <div class="store"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><div><small>Published on</small>Google Play</div></div>
+      <div class="store"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Published on</small>App Store</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+    <h2>Let's build your app.</h2>
+    <p>Tell us about your business and pick a template, or bring your own idea. We'll reply with a plan and a quote.</p>
+    <a class="btn btn-white" href="mailto:support@slatestostate.com?subject=App%20development%20enquiry"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Get a free quote</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga Drift</span></a>
+    <nav>
+      <a href="index.html">The Game</a>
+      <a href="apps.html">App Studio</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="mailto:support@slatestostate.com">Contact</a>
+    </nav>
+    <div class="small">© <span class="year">2026</span> Manga Drift. All rights reserved. Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc. Template screens shown are illustrations.</div>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+<script>
+  document.getElementById("theme").addEventListener("click", function () {
+    var d = document.documentElement, t = d.dataset.theme === "dark" ? "light" : "dark";
+    d.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
+</body>
+</html>
