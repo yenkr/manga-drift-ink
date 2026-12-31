@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +8,40 @@
   <meta property="og:title" content="Manga Drift">
   <meta property="og:description" content="Ink-style drift racing. Slide through 24 levels, climb the weekly leaderboards and race the streets of your own city.">
   <meta property="og:image" content="img/hero.jpg">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#0b0b12">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap" rel="stylesheet">
+  <script>
+    /* Set theme before paint to avoid a flash */
+    (function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}
+    d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})();
+  </script>
+  <link rel="stylesheet" href="apps.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="manga">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M12 6v12M6 12h2.500"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M12 6v12M15.500 12h2.500"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+  <symbol id="i-tilt" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="14" rx="2" transform="rotate(20 12 11)"/><path d="M3 17c1 2.500 3 4 6 4M21 7c-1-2.500-3-4-6-4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9 21c0-2 1-3 3-3s3 1 3 3"/></symbol>
+</svg>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>MANGA <em>DRIFT</em></span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <ul>
       <li><a href="#features">Features</a></li>
       <li><a href="#modes">Modes</a></li>
@@ -29,71 +50,72 @@
       <li><a href="apps.html">App Studio</a></li>
       <li><a href="privacy.html">Privacy</a></li>
     </ul>
+    <div class="nav-r">
+      <button class="icon-btn" id="theme" aria-label="Switch between light and dark theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener">Get the game</a>
+      <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero tone">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
-    <div>
-      <span class="tag">Android · Free to play</span>
-      <h1>MANGA<br>DRIFT</h1>
-      <p class="lead">A high-speed drift racer drawn in ink. Throw the car sideways, chain long slides
+    <span class="eyebrow"><i></i> Android · Free to play</span>
+    <h1>Manga <span class="grad">Drift</span></h1>
+    <p class="lead">A high-speed drift racer drawn in ink. Throw the car sideways, chain long slides
         through pillar forests and hairpins, and turn the streets of your own city into a race track.</p>
-      <div class="actions">
-        <a class="btn btn-red" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener"><span>▶ GET IT ON GOOGLE PLAY</span></a>
-        <a class="btn btn-white" href="#features"><span>SEE FEATURES</span></a>
-      </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Get it on Google Play</a>
+      <a class="btn btn-ghost" href="#features">See features</a>
     </div>
     <div class="hero-art">
-      <div class="burst">FULL<br>SEND!</div>
-      <img src="img/hero.jpg" alt="Manga-style drawing of a sports car drifting through a city at night" width="900" height="900">
+      <div class="burst" aria-hidden="true">Full<br>send!</div>
+      <div class="frame"><img src="img/hero.jpg" alt="Manga-style drawing of a sports car drifting through a city at night" width="900" height="900"></div>
     </div>
   </div>
 </section>
 
-<div class="strip" aria-hidden="true">
-  <div class="strip-inner">
-    <span>DRIFT ✦</span><span>SPEED ✦</span><span>NO BRAKE ✦</span><span>MY CITY ✦</span><span>WEEKLY RANKINGS ✦</span><span>INK STYLE ✦</span>
-    <span>DRIFT ✦</span><span>SPEED ✦</span><span>NO BRAKE ✦</span><span>MY CITY ✦</span><span>WEEKLY RANKINGS ✦</span><span>INK STYLE ✦</span>
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li style="--d:#ff4d5a">Drift</li><li style="--d:#f5a524">Speed</li><li style="--d:#b45cf5">No brake</li>
+      <li style="--d:#17c964">My City</li><li style="--d:#00b7fa">Weekly rankings</li><li style="--d:#ff4ecd">Ink style</li>
+    </ul>
   </div>
 </div>
 
 <!-- FEATURES -->
-<section id="features" class="halftone">
+<section id="features" class="tone">
   <div class="wrap">
-    <h2 class="section-title reveal">BUILT FOR <span class="hl">SIDEWAYS</span></h2>
+    <h2 class="section-title reveal">Built for <span class="grad">sideways</span></h2>
     <p class="section-sub reveal">Every frame is drawn live by a custom 3D renderer made just for this game, in a bold black-and-white manga style.</p>
     <div class="panels">
       <article class="panel reveal">
-        <span class="num">01</span>
-        <div class="icon">✒️</div>
-        <h3>Living Ink Art</h3>
+        <div class="ico c5"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></div>
+        <h3>Living ink art</h3>
         <p>Thick outlines, halftone shading and speed lines. Switch colour palettes and the whole game, menus included, re-inks itself.</p>
       </article>
       <article class="panel reveal">
-        <span class="num">02</span>
-        <div class="icon">⚙️</div>
-        <h3>Real Drift Physics</h3>
+        <div class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></div>
+        <h3>Real drift physics</h3>
         <p>Physics runs at a fixed 120 steps a second, so every slide is predictable and every run plays out the same way given the same inputs.</p>
       </article>
       <article class="panel reveal">
-        <span class="num">03</span>
-        <div class="icon">🏆</div>
-        <h3>Weekly Rankings</h3>
+        <div class="ico c4"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></div>
+        <h3>Weekly rankings</h3>
         <p>A fresh leaderboard for every level, every week, on Google Play Games. Beat the CPU rivals and push them off the board.</p>
       </article>
       <article class="panel wide reveal">
-        <span class="num">04</span>
-        <div class="icon">🗺️</div>
-        <h3>My City: Race Your Streets</h3>
+        <div class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div>
+        <h3>My City: race your streets</h3>
         <p>Type the name of any place, or use your location, and Manga Drift turns the real roads around it into a closed racing loop,
           with walls and hurdles. The track is saved on your phone, so you can race it offline afterwards. Map data © OpenStreetMap contributors.</p>
       </article>
-      <article class="panel reveal">
-        <span class="num">05</span>
-        <div class="icon">🔊</div>
-        <h3>Feel the Engine</h3>
+      <article class="panel wide reveal">
+        <div class="ico c2"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></div>
+        <h3>Feel the engine</h3>
         <p>Engine sound that follows the revs, tyre squeal, wind, and haptic feedback on every bump and wall hit.</p>
       </article>
     </div>
@@ -101,24 +123,24 @@
 </section>
 
 <!-- MODES -->
-<section id="modes" class="modes-sec">
+<section id="modes" class="alt tone flip">
   <div class="wrap">
-    <h2 class="section-title reveal">CHOOSE YOUR <span class="hl">CHALLENGE</span></h2>
+    <h2 class="section-title reveal">Choose your <span class="grad">challenge</span></h2>
     <p class="section-sub reveal">Three arena modes with four levels each, plus road tracks with three challenges per track.</p>
     <div class="modes">
-      <div class="mode reveal">
+      <div class="mode reveal" style="--a:#ff2b3a">
         <div class="lv">Levels 1–4</div>
-        <h3>DRIFT</h3>
+        <h3>Drift</h3>
         <p>From an empty lot to a full forest maze. Hold long, clean angles to score.</p>
       </div>
-      <div class="mode reveal">
+      <div class="mode reveal" style="--a:#f5a524">
         <div class="lv">Levels 5–8</div>
-        <h3>SPEED</h3>
+        <h3>Speed</h3>
         <p>Straight lines, fast lanes, the redline and an obstacle rush. Pure throttle, no hesitation.</p>
       </div>
-      <div class="mode reveal">
+      <div class="mode reveal" style="--a:#7828c8">
         <div class="lv">Levels 9–12</div>
-        <h3>NO BRAKE</h3>
+        <h3>No brake</h3>
         <p>The brake pedal is gone. Steer, slide and survive the Gauntlet on momentum alone.</p>
       </div>
     </div>
@@ -132,15 +154,15 @@
 </section>
 
 <!-- CONTROLS -->
-<section id="controls">
+<section id="controls" class="tone">
   <div class="wrap controls">
     <div>
-      <h2 class="section-title reveal">DRIVE IT <span class="hl">YOUR WAY</span></h2>
+      <h2 class="section-title reveal">Drive it <span class="grad">your way</span></h2>
       <p class="section-sub reveal">Pick the control style that suits your thumbs. You can change it any time in settings.</p>
       <ul class="ctrl-list">
-        <li class="reveal"><span class="k">📱</span><div><b>Tilt + Pedals</b>Tilt the phone to steer, with on-screen GAS, BRAKE and HANDBRAKE buttons.</div></li>
-        <li class="reveal"><span class="k">👉</span><div><b>Tap Gas Right</b>Tilt to steer. Right half of the screen is gas, left half is brake.</div></li>
-        <li class="reveal"><span class="k">👈</span><div><b>Tap Gas Left</b>The same layout, mirrored for left-handed players.</div></li>
+        <li class="feat reveal"><span class="ico c1"><svg class="i" aria-hidden="true"><use href="#i-tilt"/></svg></span><div><b>Tilt + pedals</b>Tilt the phone to steer, with on-screen GAS, BRAKE and HANDBRAKE buttons.</div></li>
+        <li class="feat reveal"><span class="ico c3"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></span><div><b>Tap gas right</b>Tilt to steer. Right half of the screen is gas, left half is brake.</div></li>
+        <li class="feat reveal"><span class="ico c5"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></span><div><b>Tap gas left</b>The same layout, mirrored for left-handed players.</div></li>
       </ul>
     </div>
     <div class="phone reveal" aria-hidden="true"><div class="screen"><canvas id="road"></canvas></div></div>
@@ -148,29 +170,29 @@
 </section>
 
 <!-- FREE vs FULL -->
-<section id="unlock" class="halftone">
+<section id="unlock" class="alt tone flip">
   <div class="wrap">
-    <h2 class="section-title reveal">FREE TO START, <span class="hl">YOURS TO KEEP</span></h2>
+    <h2 class="section-title reveal">Free to start, <span class="grad">yours to keep</span></h2>
     <p class="section-sub reveal">No subscriptions and no energy timers.</p>
     <div class="price-grid">
       <div class="price reveal">
-        <h3>FREE</h3>
+        <h3>Free</h3>
         <div class="cost">Download and play</div>
         <ul>
-          <li>The first two levels of every mode</li>
-          <li>The Oval road track</li>
-          <li>Open any locked level for good by watching 3 short optional video ads</li>
-          <li>My City tracks and weekly rankings</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>The first two levels of every mode</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>The Oval road track</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Open any locked level for good by watching 3 short optional video ads</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>My City tracks and weekly rankings</span></li>
         </ul>
       </div>
       <div class="price pro reveal">
-        <h3>FULL GAME</h3>
+        <h3>Full game</h3>
         <div class="cost">One-time purchase</div>
         <ul>
-          <li>Every level and every road track</li>
-          <li>Every car</li>
-          <li>Pay once, keep it forever</li>
-          <li>Restore it on a new phone with the same Google account</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Every level and every road track</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Every car</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Pay once, keep it forever</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Restore it on a new phone with the same Google account</span></li>
         </ul>
       </div>
     </div>
@@ -178,17 +200,19 @@
 </section>
 
 <!-- CTA -->
-<section class="cta">
+<section>
   <div class="wrap">
-    <h2 class="reveal">THE ROAD IS INKED. GO.</h2>
-    <p class="reveal">Manga Drift is available for Android on Google Play.</p>
-    <a class="btn btn-white reveal" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener"><span>▶ DOWNLOAD NOW</span></a>
+    <div class="cta-box reveal">
+      <h2>The road is inked. Go.</h2>
+      <p>Manga Drift is available for Android on Google Play.</p>
+      <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Download now</a>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span style="color:#fff">MANGA <em>DRIFT</em></span></a>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <nav>
       <a href="#features">Features</a>
       <a href="apps.html">App Studio</a>
@@ -202,5 +226,12 @@
 
 <button id="top-btn" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
+<script>
+  document.getElementById("theme").addEventListener("click", function () {
+    var d = document.documentElement, t = d.dataset.theme === "dark" ? "light" : "dark";
+    d.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
 </body>
 </html>

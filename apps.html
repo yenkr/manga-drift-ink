@@ -14,6 +14,9 @@
     (function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}
     d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="apps.css">
 </head>
 <body>
@@ -52,7 +55,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga Drift</span></a>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <ul>
       <li><a href="index.html">Game</a></li>
       <li><a href="#why">Why an App</a></li>
@@ -398,7 +401,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga Drift</span></a>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <nav>
       <a href="index.html">The Game</a>
       <a href="apps.html">App Studio</a>

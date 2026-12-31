@@ -1,40 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Manga Drift</title>
   <meta name="description" content="Privacy Policy for the Manga Drift Android game.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#0b0b12">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap" rel="stylesheet">
+  <script>
+    /* Set theme before paint to avoid a flash */
+    (function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}
+    d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})();
+  </script>
+  <link rel="stylesheet" href="apps.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="manga">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+</svg>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>MANGA <em>DRIFT</em></span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="apps.html">App Studio</a></li>
-      <li><a href="privacy.html" class="active">Privacy</a></li>
+      <li><a href="privacy.html" class="active" aria-current="page">Privacy</a></li>
       <li><a href="terms.html">Terms</a></li>
     </ul>
+    <div class="nav-r">
+      <button class="icon-btn" id="theme" aria-label="Switch between light and dark theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.manva.mangadrift" target="_blank" rel="noopener">Get the game</a>
+      <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
 </header>
 
-<div class="legal-hero">
+<div class="legal-hero tone">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
-    <h1>PRIVACY POLICY</h1>
+    <h1>Privacy <span class="grad">policy</span></h1>
     <p>Last updated: 9 December 2026</p>
   </div>
 </div>
 
-<main class="legal halftone">
+<main class="legal">
   <div class="wrap">
     <div class="doc">
       <nav class="toc" aria-label="Contents">
@@ -178,7 +195,7 @@
         <textarea id="contact-message" name="Message" rows="6" required></textarea>
 
         <p class="contact-form-note">Submitting opens your email app to send the message.</p>
-        <button class="btn btn-red" type="submit"><span>SEND MESSAGE</span></button>
+        <button class="btn btn-primary" type="submit">Send message</button>
       </form>
     </div>
   </div>
@@ -186,9 +203,10 @@
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span style="color:#fff">MANGA <em>DRIFT</em></span></a>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt=""><span>Manga <em>Drift</em></span></a>
     <nav>
       <a href="index.html">Home</a>
+      <a href="apps.html">App Studio</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
       <a href="privacy.html#contact">Contact</a>
@@ -199,5 +217,12 @@
 
 <button id="top-btn" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
+<script>
+  document.getElementById("theme").addEventListener("click", function () {
+    var d = document.documentElement, t = d.dataset.theme === "dark" ? "light" : "dark";
+    d.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
 </body>
 </html>
